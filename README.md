@@ -28,7 +28,7 @@ HR-аналитика на синтетических данных: провер
 
 ## Данные и ограничения
 
-**5 000 сотрудников, 8 департаментов, 23 должностные группы, 6 уровней.** История 2019–2025; отчётный период 2023–2025; дата среза **31.12.2025**. Источник — адаптированный генератор [People Analytics DWH, galafis](https://github.com/galafis/people-analytics-dwh-dbt); исходный код и его [MIT-лицензия](generator/LICENSE_galafis) сохранены в `generator/`.
+**5 000 сотрудников, 8 департаментов, 23 должностные группы, 6 уровней.** История 2019–2025; отчётный период 2023–2025; дата среза **31.12.2025**. Источник — адаптированный генератор [People Analytics DWH, galafis](https://github.com/galafis/people-analytics-dwh-dbt) (лицензия исходного проекта — MIT).
 
 Кейс рассматривает продуктовую IT-компанию США. Это допущение по структуре должностей и полю `location`; для Remote страна отдельно принимается равной США. Основания приведены в выводах.
 
@@ -60,8 +60,7 @@ HR-аналитика на синтетических данных: провер
 
 ## Работа с кодом
 
-1. [EDA.ipynb](EDA.ipynb) выполняется из корня проекта и сохраняет `data/processed/employees_clean.csv`. Зависимости — в [requirements.txt](requirements.txt). Raw сохранён без изменений; готовый cleaned включён для просмотра и загрузки в SQL.
+1. [EDA.ipynb](EDA.ipynb) опубликован с результатами выполнения. Он читает `data/raw/raw_employees.csv` и сохраняет `data/processed/employees_clean.csv`; зависимости — в [requirements.txt](requirements.txt). CSV в репозитории не размещены: для повторного запуска потребуется исходный файл.
 2. [00_create_employees.sql](sql/00_create_employees.sql) создаёт таблицу в пустой базе PostgreSQL. После импорта cleaned CSV с пустыми полями как `NULL` выполняется [проверка импорта](sql/00_post_import_checks.sql). Запросы `01`–`08` содержат аналитические расчёты.
 3. [09_dashboard_exports.sql](sql/09_dashboard_exports.sql) формирует три CSV для DataLens; запросы выполняются и экспортируются отдельно. Рабочая версия отчёта доступна по ссылке выше.
 
-Рабочий генератор: `python generator/generate_employees_v1.py --output data/generated/raw_employees.csv` после установки `generator/requirements.txt`. Он создаёт отдельный файл и не перезаписывает raw.
