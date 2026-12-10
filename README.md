@@ -65,6 +65,6 @@ HR-аналитика на синтетических данных: провер
 
 ## Материалы проекта
 
-- [EDA.ipynb](EDA.ipynb) сохранён с результатами. Вход — `data/raw/raw_employees.csv`, выход — `data/processed/employees_clean.csv`; зависимости — в [requirements.txt](requirements.txt). CSV и генератор не опубликованы; повторный запуск требует исходного файла.
-- SQL `00` — создание таблицы и проверка импорта; `01`–`08` — анализ; [09](sql/09_dashboard_exports.sql) — три выгрузки для обоих BI-инструментов.
+- [EDA.ipynb](EDA.ipynb) сохранён с результатами. Вход - `data/raw/raw_employees.csv`, выход - `data/processed/employees_clean.csv`; зависимости - в [requirements.txt](requirements.txt). CSV и генератор не опубликованы; повторный запуск требует исходного файла.
+- SQL `00` - создание таблицы и проверка импорта; `01`–`08` - анализ; [09](sql/09_dashboard_exports.sql) - три выгрузки для обоих BI-инструментов.
 - PBIX открывается в бесплатном Power BI Desktop и содержит только подготовленные таблицы, без имён, email и зарплат. PDF доступен без установки программы.
